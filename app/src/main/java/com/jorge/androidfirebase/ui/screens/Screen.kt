@@ -1,4 +1,4 @@
-package com.jorge.androidfirebase.screens
+package com.jorge.androidfirebase.ui.screens
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
