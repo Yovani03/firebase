@@ -1,4 +1,4 @@
-package com.jorge.androidfirebase.ui.screens.login
+package com.jorge.androidfirebase.ui.screens.db
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
