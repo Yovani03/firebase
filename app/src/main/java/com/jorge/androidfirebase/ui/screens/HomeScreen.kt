@@ -59,6 +59,7 @@ import com.jorge.androidfirebase.ui.screens.db.ContactsScreen
 import com.jorge.androidfirebase.ui.screens.db.NotesScreen
 import com.jorge.androidfirebase.utils.AnalyticsManager
 import com.jorge.androidfirebase.utils.AuthManager
+import com.jorge.androidfirebase.utils.FirestoreManager
 import com.jorge.androidfirebase.utils.RealtimeManager
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -221,12 +222,13 @@ fun RowScope.AddItem(screens: BottomNavScreen, currentDestination: NavDestinatio
 @Composable
 fun BottomNavGraph(navController: NavHostController, context: Context, authManager: AuthManager) {
     val realtime = RealtimeManager(context)
+    val firestore = FirestoreManager(context)
     NavHost(navController = navController, startDestination = BottomNavScreen.Contact.route) {
         composable(route = BottomNavScreen.Contact.route) {
             ContactsScreen(realtime = realtime, authManager = authManager)
         }
         composable(route = BottomNavScreen.Note.route) {
-            NotesScreen()
+            NotesScreen(firestore = firestore)
         }
     }
 }
