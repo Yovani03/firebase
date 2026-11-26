@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "375231218860",
+    "firebase_url": "https://android-firebase-b165b-default-rtdb.firebaseio.com",
     "project_id": "android-firebase-b165b",
     "storage_bucket": "android-firebase-b165b.firebasestorage.app"
   },
@@ -12,7 +13,20 @@
           "package_name": "com.jorge.androidfirebase"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "375231218860-upt49ordvb1spnvso0eqq1fu3noser4i.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jorge.androidfirebase",
+            "certificate_hash": "90466b021dce82c31cb0f5b93efb664af81af0ab"
+          }
+        },
+        {
+          "client_id": "375231218860-f5hv0a57uuk6kojco549i5b1fj3lumon.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDsLuOyGfZ5M3htguL7oPfJF3kPx0MeDLk"
@@ -20,7 +34,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "375231218860-f5hv0a57uuk6kojco549i5b1fj3lumon.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
