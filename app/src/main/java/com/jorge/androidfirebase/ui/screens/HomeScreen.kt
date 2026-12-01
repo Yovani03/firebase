@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.ExitToApp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -29,6 +30,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -52,6 +54,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.google.firebase.crashlytics.FirebaseCrashlytics
+import com.google.firebase.crashlytics.setCustomKeys
 import com.jorge.androidfirebase.R
 import com.jorge.androidfirebase.ui.navigation.Routes
 import com.jorge.androidfirebase.ui.screens.db.ContactsScreen
@@ -61,6 +65,7 @@ import com.jorge.androidfirebase.utils.AnalyticsManager
 import com.jorge.androidfirebase.utils.AuthManager
 import com.jorge.androidfirebase.utils.FirestoreManager
 import com.jorge.androidfirebase.utils.RealtimeManager
+import java.lang.RuntimeException
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -132,6 +137,26 @@ fun HomeScreen(analytics: AnalyticsManager, auth: AuthManager, navigation: NavCo
                 },
                 colors = TopAppBarDefaults.topAppBarColors(),
                 actions = {
+                    IconButton(
+                        onClick = {
+                            val crashlytics = FirebaseCrashlytics.getInstance()
+                            crashlytics.setCustomKey("pruebaClaveHome", "Valor a enviar")
+                            crashlytics.log("Mensaje log desde HomeScreen")
+                            crashlytics.setUserId(user?.uid ?: "No Id Found")
+                            crashlytics.setCustomKeys {
+                                key("str", "hello")
+                                key("bool", true)
+                                key("int", 5)
+                                key("long", 5.8)
+                                key("float", 1.0f)
+                                key("double", 1.0)
+                            }
+
+                            throw RuntimeException("Error forzado desde HomeScreen")
+                        }
+                    ) {
+                        Icon(Icons.Default.Warning , contentDescription = "Forzar Error")
+                    }
                     IconButton(
                         onClick = {
                             showDialog = true
